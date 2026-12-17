@@ -1,72 +1,106 @@
-# Colophon: An LLM-Driven Publishing Suite for ComfyUI
+<div align="center">
 
-![Colophon Workflow](assets/screen.png)
+<img src="brand/colophon_social_preview.png" alt="Colophon Social Preview Banner" width="100%" />
 
-Colophon is a modular suite of ComfyUI custom nodes designed to automate the roles of a Literary Editor, Art Director, and Layout Designer. Rather than blindly chunking text or generating disconnected images, this pipeline uses LLM orchestration to build cohesive, formatted, and visually consistent storybooks and graphic novels.
+# Colophon
 
-## 📖 The Concept: Human-in-the-Loop Orchestration
-Built for the demands of modern creative studios, MiniBook operates on the philosophy of the **Human-in-the-Loop Director**. This is not an automated content mill. It is a highly controlled pipeline that empowers a human creator to curate, audit, and refine the AI's output. 
+### Manuscript in, typeset book out. Automated literary editing, art direction, and layout composition for ComfyUI.
 
-By separating the logic into distinct editorial and layout steps, you retain absolute creative control over dramatic pacing, visual consistency, and typographic elegance. The outputs are generated sequentially, perfectly nested, and ready for digital publishing or physical print imposition.
+By **Aarik Wells · [Form & Noise](https://github.com/FormAndNoise)**
 
-## 🚀 Key Features
-* **Intelligent Pagination:** The `Literary Editor` node paginates raw text based on dramatic beats, chapter breaks, and visual rhythm, rather than arbitrary word counts.
-* **Latent Space Locking:** The `Editorial Art Director` node programmatically binds global art styles and character embeddings to local scene prompts, ensuring absolute visual consistency across the entire book.
-* **Dynamic Layout Engine:** The `Layout Compositor` handles real typography, drop caps, margins, and text-to-image integration, rendering complete pages rather than raw assets.
-* **API-Agnostic Routing:** Seamlessly route LLM calls to cloud providers (OpenRouter, CLōD) for rapid prototyping, or to local endpoints for completely sovereign, air-gapped generation.
+[![ComfyUI](https://img.shields.io/badge/ComfyUI-Custom%20Nodes-7747B8?style=flat-square)](https://github.com/comfyanonymous/ComfyUI)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-D45500.svg?style=flat-square)](LICENSE)
 
-## 💻 Hardware & Compute Tiers
-This suite is designed to be accessible for prototyping while scaling gracefully for enterprise production.
+</div>
 
-* **Prototyping & Development:** Validated and heavily tested on a standard NVIDIA RTX 3060 (12GB VRAM) paired with an Intel i5 / 24GB RAM secondary machine. By leveraging OpenRouter/CLōD for the heavy editorial logic, the entire layout and diffusion pipeline runs smoothly on mid-tier hardware.
-* **Production & Sovereign Studios:** For studios requiring strict data privacy and IP protection, the API bridge can be pointed to a local network appliance running high-weight models on multi-GPU setups.
+---
 
-## 🧩 Core Node Breakdown
-* **Literary Editor:** An LLM-powered editorial brain that reads a manuscript and outputs a strict JSON pagination plan.
-* **Editorial Art Director:** Intercepts the editorial plan, extracting illustration notes and merging them with global stylistic anchors.
-* **Layout Compositor:** Turns text arrays and image batches into properly formatted book pages with real typography.
-* **Front Matter Generator:** Adds professional polish—title pages, copyright colophons, dedications, and back-cover blurbs.
-* **Master Book Control:** The central hub for defining global themes, formats, art styles, and character descriptions.
+## What It Does
 
-### 🧰 Core Controls & Utility Nodes
-Included in this suite are several robust utility nodes for advanced workflow control:
-* **Image Text Overlay:** Add highly customizable, format-aware text overlays directly to image tensors.
-* **Prompt Selection & Scheduling:** Manage and format string prompts based on configurable parameters, input indices, and pre/post-text application.
-* **Loop Constructs (`Loop`, `LoopStart`, `LoopEnd`):** Implement dynamic looping mechanisms that reset based on runtime conditions.
-* **EndQueue:** Conditional logic to terminate the current generation queue.
+Colophon is a ComfyUI custom-node suite that splits illustrated book production into distinct editorial, art direction, and typesetting stages. Instead of chunking text arbitrarily or generating disconnected illustrations, the pipeline routes a manuscript through LLM editorial nodes, binds visual style anchors to scene prompts, and composes formatted pages with typography, margins, drop caps, and front matter.
 
-## 🛠️ Installation & Requirements
+![Colophon ComfyUI Workflow](screen.png)
+
+## What Works Today
+
+- **27 registered ComfyUI nodes**: Covers editorial pagination (`Literary Editor`), style/character binding (`Editorial Art Director`), page typesetting (`Layout Compositor`), front matter generation (`Front Matter Generator`), global book configuration (`Master Book Control`), and legacy `BookTools` utility nodes (`Image Text Overlay`, prompt scheduling, loop constructs, `End Queue`).
+- **9 ready-to-load example workflows** in [`workflows/`](workflows/):
+  - `minibook_editorial.json` (standard illustrated editorial pipeline)
+  - `minibook_editorial_flux.json` (Flux model variant)
+  - `minibook_editorial_bilingual.json` (bilingual book layout)
+  - `minibook_editorial_cyoa.json` (choose-your-own-adventure branching)
+  - `minibook_editorial_early_reader.json` (early reader formatting)
+  - `minibook_editorial_madlibs.json` (fill-in-the-blank templates)
+  - `minibook_editorial_raw_text.json` (direct raw manuscript ingestion)
+  - `minibook_editorial_structured.json` (structured section input)
+  - `minibook_editorial_workbook.json` (workbook layout)
+- **Sample output PDF**: A generated example PDF is included at [`assets/weight of salt-claude4.7.pdf`](assets/weight%20of%20salt-claude4.7.pdf).
+- **API-agnostic LLM routing**: Works with cloud APIs (such as OpenRouter) or local OpenAI-compatible endpoints.
+
+*Naming note: Colophon was previously developed under the name MiniBook Studio; workflow JSON filenames in `workflows/` keep the `minibook_editorial_*.json` prefix for compatibility.*
+
+## How It Was Tested
+
+- **Automated QA suite**: 33 pytest test cases across `tests/test_smoke.py`, `tests/test_backend_regressions.py`, and `tests/test_frontend_fixes.py`, documented in [`AUDIT-SUMMARY.md`](AUDIT-SUMMARY.md) (covering 27 registered nodes, widget contracts, text-overflow rendering, and backend regressions).
+- **Hardware validation**: Tested end-to-end inside ComfyUI on a local NVIDIA RTX 3060 (12 GB VRAM) with cloud LLM routing via OpenRouter to produce full PDF books (see `assets/`).
+- **CI note**: The GitHub Actions `CI` workflow currently needs dependency alignment in runner environments; run `pytest` inside a ComfyUI-compatible Python 3.10+ environment with `torch`, `Pillow`, `numpy`, `requests`, and `fontTools` installed.
+
+---
+
+## Installation & Quick Start
 
 ### System Requirements
-* Python 3.6+
-* `Pillow` (PIL) for image processing
-* `torch` for tensor operations
-* `numpy`
 
-### Installation
-1. Navigate to your ComfyUI `custom_nodes` directory.
-2. Clone this repository:
+- ComfyUI (recent build)
+- Python 3.10+
+- Python packages declared in [`pyproject.toml`](pyproject.toml): `torch`, `Pillow`, `numpy`, `requests`, `fontTools`
+
+### Install Into ComfyUI
+
+1. Open your ComfyUI `custom_nodes` directory and clone this repository:
    ```bash
-   git clone [https://github.com/yourusername/minibook-studio.git](https://github.com/yourusername/minibook-studio.git)
+   cd ComfyUI/custom_nodes
+   git clone https://github.com/FormAndNoise/Colophon.git
    ```
-3. Install the required dependencies:
+2. Install the package dependencies using your ComfyUI Python environment:
    ```bash
-   pip install -r requirements.txt
+   pip install -e Colophon
    ```
+3. Install companion community nodes via **ComfyUI Manager** if using the example workflows:
+   - `comfyui-llm-toolkit` (LLM API provider configuration)
+   - `ComfyUI_IPAdapter_plus` (character consistency / FaceID)
 4. Restart ComfyUI.
 
-### Required Community Nodes
-To run the included example workflows out-of-the-box, it is highly recommended to use the **ComfyUI Manager** to install the following dependencies:
-* `comfyui-llm-toolkit` (For API Provider configuration)
-* `ComfyUI_IPAdapter_plus` (For character FaceID and latent consistency)
+### Run a Workflow
 
-## 📥 Quick Start
-Drop the provided `minibook_editorial_OptionA.json` from the `workflows/` directory into your ComfyUI workspace. Configure your API key in the LLM Provider node, input a short story into the Theme Input, and queue the prompt. 
+1. Drag [`workflows/minibook_editorial.json`](workflows/minibook_editorial.json) (or [`workflows/minibook_editorial_flux.json`](workflows/minibook_editorial_flux.json) for Flux) onto the ComfyUI canvas.
+2. Configure your API key or local endpoint in the LLM provider node.
+3. Enter a story or theme into the input node and queue the prompt.
 
-*Sample spreads and final PDF outputs can be viewed in the `assets/` folder.*
+---
 
-## 🤝 Contributions
-Contributions are welcome. Please fork the repository and submit a pull request with your suggested changes.
+## Core Node Groups
 
-## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+- **Literary Editor**: Reads a manuscript and emits a JSON pagination plan based on dramatic beats and chapter breaks.
+- **Editorial Art Director**: Extracts illustration cues from the pagination plan and merges them with global style and character anchors.
+- **Layout Compositor**: Combines text arrays and rendered images into formatted pages with typography, drop caps, and margins.
+- **Front Matter Generator**: Builds title pages, copyright colophons, dedications, and back-cover blurbs.
+- **Master Book Control**: Central node for global themes, trim formats, art styles, and character descriptions.
+- **Utility Nodes (from `ComfyUI-Book-Tools`)**: `Image Text Overlay`, prompt scheduling, loop constructs (`Loop`, `LoopStart`, `LoopEnd`), and `End Queue`.
+
+---
+
+## Attribution & Provenance
+
+Colophon builds on the MIT-licensed [`ComfyUI-Book-Tools`](https://github.com/Big-Idea-Technology/ComfyUI-Book-Tools) repository by **Big-Idea-Technology** (Copyright (c) 2024 Big-Idea-Technology), which provides the foundational utility nodes and original repository scaffold. The editorial LLM orchestration, art direction, layout composition, front matter nodes, and workflows were designed and added for Colophon.
+
+## Role & Development Method
+
+**Aarik Wells · [Form & Noise](https://github.com/FormAndNoise)**
+
+I directed the product design, technical constraints, workflows, and verification for this project. AI systems generated the source code; I do not hand-write the implementation. I test each build against real workflows, log failures, and direct remediation—often using independent cross-model reviews as an extra check, not a guarantee.
+
+## License
+
+[MIT License](LICENSE) — Copyright (c) 2024 Big-Idea-Technology; Copyright (c) 2025-2026 Aarik Wells (Form & Noise).

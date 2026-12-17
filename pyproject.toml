@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-book-tools"
-description = "MiniBook Studio — a ComfyUI custom-node suite for AI-assisted book creation. Includes LLM-driven editorial planning, layout composition, front-matter generation, text-to-image rendering, and legacy BookTools text-overlay nodes."
+description = "Colophon — a ComfyUI custom-node suite for LLM-driven editorial planning, art direction, layout composition, and front-matter generation. Built on the MIT-licensed ComfyUI-Book-Tools foundation."
 version = "1.2"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Big-Idea-Technology/ComfyUI-Book-Tools"
+Repository = "https://github.com/FormAndNoise/Colophon"
 #  Used by Comfy Registry https://comfyregistry.org
 
 [tool.comfy]
