@@ -44,7 +44,7 @@ Colophon is a ComfyUI custom-node suite that splits illustrated book production 
 
 - **Automated QA suite**: 33 pytest test cases across `tests/test_smoke.py`, `tests/test_backend_regressions.py`, and `tests/test_frontend_fixes.py`, documented in [`AUDIT-SUMMARY.md`](AUDIT-SUMMARY.md) (covering 27 registered nodes, widget contracts, text-overflow rendering, and backend regressions).
 - **Hardware validation**: Tested end-to-end inside ComfyUI on a local NVIDIA RTX 3060 (12 GB VRAM) with cloud LLM routing via OpenRouter to produce full PDF books (see `assets/`).
-- **CI note**: The GitHub Actions `CI` workflow currently needs dependency alignment in runner environments; run `pytest` inside a ComfyUI-compatible Python 3.10+ environment with `torch`, `Pillow`, `numpy`, `requests`, and `fontTools` installed.
+- **CI verification**: GitHub Actions ([CI workflow](https://github.com/FormAndNoise/Colophon/actions)) runs `compileall`, `flake8` (`E9,F`), the 27-node import smoke test, and the full 33-test `pytest` suite on Python 3.11 and 3.12. Note: this fork is distributed via Git clone rather than the upstream ComfyUI Registry listing.
 
 ---
 
