@@ -1,7 +1,4 @@
-﻿import os
-import re
-
-filepath = r'H:\New folder\ComfyUI-MiniBook_Node\nodes\layout_compositor.py'
+﻿filepath = r'H:\New folder\ComfyUI-MiniBook_Node\nodes\layout_compositor.py'
 with open(filepath, 'r', encoding='utf-8') as f:
     content = f.read()
 

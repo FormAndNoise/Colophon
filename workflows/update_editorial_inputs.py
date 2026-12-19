@@ -1,5 +1,4 @@
 import json
-import os
 
 file_path = "C:/Users/Aarik/Desktop/ComfyUI-MiniBook_Node/workflows/minibook_editorial.json"
 

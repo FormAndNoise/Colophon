@@ -1,5 +1,4 @@
 ﻿import os
-import re
 
 directory = r'H:\New folder\ComfyUI-MiniBook_Node\workflows'
 files_to_patch = ['adapt_specialty_workflows.py', 'adapt_workflows.py']

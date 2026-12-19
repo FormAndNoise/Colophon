@@ -1,6 +1,4 @@
 import json
-import os
-import copy
 
 file_path = "C:/Users/Aarik/Desktop/ComfyUI-MiniBook_Node/workflows/minibook_editorial.json"
 output_path = "C:/Users/Aarik/Desktop/ComfyUI-MiniBook_Node/workflows/minibook_editorial_madlibs.json"
