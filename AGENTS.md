@@ -7,7 +7,7 @@ LLM-driven publishing, editorial, and layout suite for ComfyUI.
 - **Accent**: Oxblood / Ink Purple (`#7747B8` / Dark: `#9A72D6`)
 - **Job Line**: *"Manuscript in, typeset book out. Automated literary editing, art direction, and layout composition."*
 - **Symbol**: 24×24u, 1.75u stroke, open publication spread (3 rules + framing box) with 1 solid spine binding pip.
-- **Suite Context**: Form & Noise Atelier Loose Endorsed Family. Space Grotesk (Wordmarks), Inter (UI), IBM Plex Mono (Code).
+- **Suite Context**: Form & Noise Loose Endorsed Family. Space Grotesk (Wordmarks), Inter (UI), IBM Plex Mono (Code).
 
 ## Core Nodes & Architecture
 - **Literary Editor**: LLM pagination by dramatic beats.

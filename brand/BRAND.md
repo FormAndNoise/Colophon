@@ -3,7 +3,7 @@
 ## 1. Product Summary & Identity
 - **Product Name**: Colophon (formerly MiniBook Studio)
 - **Repository**: `colophon`
-- **Model**: Loose Endorsed Family (Form & Noise Atelier)
+- **Model**: Loose Endorsed Family (Form & Noise)
 - **One-Sentence Invariant Job Line**:
   > *"Manuscript in, typeset book out. Automated literary editing, art direction, and layout composition."*
 
