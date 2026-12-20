@@ -57,14 +57,15 @@ jobs:
           assert count > 0, "NODE_CLASS_MAPPINGS is empty"
           SMOKE
 
-      - name: Run tests (if any)
-        run: python -m pytest -q --tb=short || true
-        # TODO: remove `|| true` once a real test suite exists and passes
+      - name: Run tests
+        run: python -m pytest -q --tb=short
 
   publish-node:
     name: Publish Custom Node to registry
     runs-on: ubuntu-latest
     needs: validate
+    # Upstream owner guard retained intentionally: this fork distributes via Git clone
+    # and does not publish under the upstream ComfyUI Registry publisher ID.
     if: ${{ github.repository_owner == 'Big-Idea-Technology' }}
     steps:
       - name: Check out code

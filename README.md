@@ -101,6 +101,7 @@ Colophon builds on the MIT-licensed [`ComfyUI-Book-Tools`](https://github.com/Bi
 
 I directed the product design, technical constraints, workflows, and verification for this project. AI systems generated the source code; I do not hand-write the implementation. I test each build against real workflows, log failures, and direct remediation—often using independent cross-model reviews as an extra check, not a guarantee.
 
-## License
+## License & Bundled Fonts
 
-[MIT License](LICENSE) — Copyright (c) 2024 Big-Idea-Technology; Copyright (c) 2025-2026 Aarik Wells (Form & Noise).
+- **Source code**: [MIT License](LICENSE) — Copyright (c) 2024 Big-Idea-Technology; Copyright (c) 2025-2026 Aarik Wells (Form & Noise).
+- **Bundled fonts (`fonts/`)**: Redistributed under their respective upstream licenses (SIL OFL-1.1, Bitstream Vera/DejaVu, GNU GPL v3 with Font Exception, and Apache-2.0). See [`fonts/THIRD_PARTY_FONT_LICENSES.md`](fonts/THIRD_PARTY_FONT_LICENSES.md) for individual copyright notices and terms.
